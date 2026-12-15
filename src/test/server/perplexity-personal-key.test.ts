@@ -14,16 +14,21 @@ describe("Perplexity personal credential", () => {
       LOVABLE_API_KEY: "test-managed",
       PERPLEXITY_API_KEY: "test-connection",
     });
-    expect(fetchMock).toHaveBeenCalledExactlyOnceWith("https://api.perplexity.ai/search", expect.objectContaining({
-      method: "POST",
-      headers: { Authorization: "Bearer test-personal", "Content-Type": "application/json" },
-    }));
+    expect(fetchMock).toHaveBeenCalledExactlyOnceWith(
+      "https://api.perplexity.ai/search",
+      expect.objectContaining({
+        method: "POST",
+        headers: { Authorization: "Bearer test-personal", "Content-Type": "application/json" },
+      }),
+    );
   });
 
   it("works without managed credentials and never retries a rejected key through the gateway", async () => {
     const fetchMock = vi.fn().mockResolvedValue(new Response("Invalid API key", { status: 401 }));
     vi.stubGlobal("fetch", fetchMock);
-    const result = await perplexitySearch(company, { PERPLEXITY_PERSONAL_API_KEY: "test-personal" });
+    const result = await perplexitySearch(company, {
+      PERPLEXITY_PERSONAL_API_KEY: "test-personal",
+    });
     expect(fetchMock).toHaveBeenCalledTimes(1);
     expect(result.outcome.status).toBe("erreur");
     expect(result.outcome.message).toContain("HTTP 401");
