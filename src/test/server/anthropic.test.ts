@@ -45,17 +45,15 @@ describe("Haiku 5.5 editorial adapter", () => {
   it("labels classifications with the actual Haiku model", async () => {
     vi.stubGlobal(
       "fetch",
-      vi
-        .fn()
-        .mockResolvedValue(
-          reply(
-            JSON.stringify({
-              category: "partenariat",
-              importance: 70,
-              reason: "Partenariat annoncé",
-            }),
-          ),
+      vi.fn().mockResolvedValue(
+        reply(
+          JSON.stringify({
+            category: "partenariat",
+            importance: 70,
+            reason: "Partenariat annoncé",
+          }),
         ),
+      ),
     );
     const result = await new AnthropicEnhancer().classify({
       title: "Partenariat",
